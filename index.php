@@ -14,7 +14,7 @@
             <img src="images/Dylan.png">
 
             <nav class="nav">
-                <a href="index.php">Homer</a>
+                <a href="index.php">Home</a>
                 <a href="#">Products</a>
                 <a href="#">About</a>
             </nav>

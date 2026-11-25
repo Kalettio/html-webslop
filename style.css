@@ -311,14 +311,14 @@ Details
 .productDetailBox {
     background-color: #cc0008;
 
-    width: 16px;
-    height: 16px;
-     
-    padding: 160px;
-    padding-top: 50px;
-    transform: translateX(-50px);
+    width: 1000px;
+    height: auto;
 
-    align-self: center;
+    padding: 0px;
+    align-self: normal;
+    transform: translateX(50%) translateY(200%);
 
+    display: flex;
+    justify-content: center;
     
 }
