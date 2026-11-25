@@ -1,0 +1,324 @@
+@font-face {
+    font-family: 'Noto IKEA';
+    src: url('Noto IKEA Latin Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Noto IKEA';
+    src: url('Noto IKEA Latin Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+}
+
+
+:root {
+    --blue: #007cc1;
+    --yellow: #ffdb00;
+    --red: #cc0008;
+    --bggray: #e8e8e8;
+
+    overflow-x: hidden;
+}
+
+body {
+    font-family: Noto IKEA, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: white;
+}
+
+/*--------*/
+/* HEADER */
+/*--------*/
+
+/* header class */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px 1%;
+
+    background-color: var(--bggray);
+
+    position: sticky;
+}
+
+#headersidel {
+    display: flex;
+    align-items: center;
+    gap: 65px;
+}
+
+header img {
+    display: block;
+    height: 30px;
+    width: auto;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+#searchbar {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: Noto IKEA, sans-serif;
+
+    width: 50%;
+    min-width: 150px;
+    max-width: 300px;
+
+    height: 60%;
+    min-height: 20px;
+    max-height: 40px;
+
+    padding-left: 25px;
+    box-sizing: border-box;
+
+    border: none;
+    outline: none;
+
+    border-radius: 999px;
+}
+
+/* nav class */
+
+nav {
+    display: flex;
+    gap: clamp(30px, 3vw, 50px);
+}
+
+nav a {
+    text-decoration: none;
+    color: #303030;
+}
+
+nav a:hover {
+    align-items: stretch;
+    background-color: #e2e2e2;
+    box-sizing: border-box;
+
+    height: 50%;
+    min-height: 15px;
+    max-height: 30px;
+}
+
+/* bag */
+
+header button {
+    border: none;
+    outline: none;
+    background-color: white;
+    font-family: Noto IKEA, sans-serif;
+    color: #303030;
+    font-size: 15px;
+    padding: 5px 15px;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+header button:hover {
+    background-color: #e2e2e2;
+}
+
+/*--------*/
+/* SPLASH */
+/*--------*/
+
+/* title */
+
+.titlepos {
+    transform: translateY(-805%) translateX(5%);
+    font-weight: bold;
+    font-family: Noto IKEA;
+    font-size: 40px;
+    justify-content: left;
+}
+
+.splashtitle {
+    font-family: Noto IKEA, sans-serif;
+    color: #303030;
+    font-size: 20px;
+    padding: 5px 15px;
+    font-weight: bold;
+}
+
+
+/* splash img */
+
+.splashimgtext {
+    color: rgb(255, 255, 255);
+    font-weight: bold;
+    transform: translateX(6%) translateY(-122%);
+    font-size: 30px;
+}
+
+.splashcontfade {
+    width: 900px;
+    height: 450px;
+    overflow: hidden;
+    position: relative;
+    transform: translateY(+30%) translateX(-25%);
+    margin: 0 auto;
+}
+
+.splashcont {
+    width: 900px;
+    height: 450px;
+    overflow: hidden;
+    position: relative;
+    transform: translateY(+30%) translateX(-25%);
+    margin: 0 auto;
+}
+
+.splashcont img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0 0px;
+
+    object-fit: cover;
+    opacity: 0;
+
+    transition: opacity 0.7s ease-in-out;
+}
+
+.splashcont img.active {
+    opacity: 1;
+}
+
+.splashcont:hover ~ div .splashimgtext,
+.splashimgtext:hover {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/*-----------*/
+/* productBG */
+/*-----------*/
+
+.productBGHeader {
+    font-size: 35px;
+    transform: translateY(70%);
+    justify-self: flex-start;
+    margin-left: 75px;
+}
+
+.productBG {
+    transform: translateY(+2%);
+    background-color: var(--bggray);
+    width: 100%;
+    height: 450px;
+    box-sizing: border-box;
+    padding: 0 3.5%;
+    display: flex;
+    align-items: center;
+}
+
+.productFlexDisplay {
+    display: flex;
+    gap: 16px;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    box-sizing: border-box;
+}
+
+.productBox {
+    flex: 0 0 300px;
+    background-color: white;
+    padding: 16px;
+    height: 90%;
+    box-sizing: border-box;
+    gap: 8px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    transition: transform .2s;
+}
+
+.productBox:hover {
+    transform: scale(1.05);
+}
+
+.productBox img {
+    max-height: 60%;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.productDescript {
+    color: rgb(0, 0, 0);
+    width: 100%;
+    padding: 8px 10px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.productDescript h3, .productDescript p, .productDescript h2 {
+    margin: 0;
+    line-height: 1.25;
+}
+
+.productDescript h3 {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.productDescript p {
+    font-size: 16px;
+}
+
+.productDescript h2 {
+    font-size: 33px;
+    font-weight: bold;
+    margin-top: 2px;
+}
+
+
+/* ----------------------------
+
+
+
+
+
+Details
+
+
+
+
+
+----------------------------- */
+
+.productDetailBox {
+    background-color: #cc0008;
+
+    width: 16px;
+    height: 16px;
+     
+    padding: 160px;
+    padding-top: 50px;
+    transform: translateX(-50px);
+
+    align-self: center;
+
+    
+}
