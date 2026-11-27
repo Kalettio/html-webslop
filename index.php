@@ -1,23 +1,24 @@
+<?php
+include "includes/db.php";
+$products = $pdo->query("SELECT * FROM products")->fetchAll();
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DYLAN</title>
-    <link rel="stylesheet" href="style.css">
-    <?php
-    include "includes/db.php";
-    $products = $pdo->query("SELECT * FROM products")->fetchAll();?>
-
-    <?php include "php/header.php"; ?>
+    <link rel="stylesheet" type="text/css" href="../style.css?v=1" />
 </head>
-
 <body>
+    <?php include "./php/header.php"; ?>
+
     <div class="splashcont">
-        <img src="images/splash01.png" class="active">
-        <img src="images/splash02.png">
-        <img src="images/splash03.png">
-        <img src="images/splash04.png">
+        <img src="images/splash01.png" class="active" alt="">
+        <img src="images/splash02.png" alt="">
+        <img src="images/splash03.png" alt="">
+        <img src="images/splash04.png" alt="">
     </div>
 
     <div>
@@ -30,20 +31,13 @@
 
     <script>
         const images = document.querySelectorAll('.splashcont img');
-        // finds every img element in the container and lists em
-
         let currentIndex = 0;
-        // just a counter really
 
         setInterval(() => {
             images[currentIndex].classList.remove('active');
             currentIndex = (currentIndex + 1) % images.length;
             images[currentIndex].classList.add('active');
         }, 8000);
-            // cycles thru the images adding the active class deciding which img to show
-            // it loops back when the amount of images is final image + 1 
-            // (so if you have 3 images itll go 0, 1, 2, 0.. before it reaches 4)
-            // it does so every 4000ms
     </script>
 
     <div class="productBGHeader">
@@ -52,22 +46,19 @@
 
     <div class="productBG">
         <?php foreach ($products as $product) { ?>
-                <div class="productFlexDisplay" href="./products/markus.php?id=<?php echo $product['id']; ?>">
-                        <a class="productBox" href="./products/markus.php?id=<?php echo $product['id']; ?>">
-                            <img src="images/products/<?php echo $product['image']; ?>">
-                            <div class="productDescript">
-                                <h3><?php echo $product['name']; ?></h3>
-                                <p><?php echo $product['description']; ?></p>
-                                <h2>€<?php echo $product['price']; ?><sup><?php echo $product['subprice']; ?></sup></h2>
-                            </div>
-                        </a>
+            <div class="productFlexDisplay">
+                <a class="productBox" href="./.php?id=<?= urlencode($product['id']) ?>">
+                    <img src="images/products/<?= htmlspecialchars($product['image']) ?>" alt="<?= htmlspecialchars($product['name']) ?>">
+                    
+                    <div class="productDescript">
+                        <h3><?= htmlspecialchars($product['name']) ?></h3>
+                        <p><?= htmlspecialchars($product['description']) ?></p>
+                        <h2>€<?= htmlspecialchars($product['price']) ?><sup><?= htmlspecialchars($product['subprice']) ?></sup></h2>
                     </div>
-                <?php } ?>
+                </a>
             </div>
-        </div>
+        <?php } ?>
     </div>
-
-
 
 </body>
 </html>

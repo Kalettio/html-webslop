@@ -1,25 +1,22 @@
 @font-face {
     font-family: 'Noto IKEA';
-    src: url('Noto IKEA Latin Regular.ttf') format('truetype');
+    src: url('fonts/Noto IKEA Latin Regular.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'Noto IKEA';
-    src: url('Noto IKEA Latin Bold.ttf') format('truetype');
+    src: url('fonts/Noto IKEA Latin Bold.ttf') format('truetype');
     font-weight: bold;
     font-style: normal;
 }
-
 
 :root {
     --blue: #007cc1;
     --yellow: #ffdb00;
     --red: #cc0008;
     --bggray: #e8e8e8;
-
-    overflow-x: hidden;
 }
 
 body {
@@ -27,6 +24,7 @@ body {
     margin: 0;
     padding: 0;
     background-color: white;
+    overflow-x: clip;
 }
 
 /*--------*/
