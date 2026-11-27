@@ -5,27 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DYLAN</title>
     <link rel="stylesheet" href="style.css">
+    <?php
+    include "includes/db.php";
+    $products = $pdo->query("SELECT * FROM products")->fetchAll();?>
+
+    <?php include "php/header.php"; ?>
 </head>
 
 <body>
-
-    <header>
-        <div id="headersidel">
-            <img src="images/Dylan.png">
-
-            <nav class="nav">
-                <a href="index.php">Home</a>
-                <a href="#">Products</a>
-                <a href="#">About</a>
-            </nav>
-        </div>
-
-        <input type="text" id="searchbar" placeholder="What are you looking for?">
-
-        <button id="bag">Bag (<span id="bagCount">0</span>)</button>
-
-    </header>
-
     <div class="splashcont">
         <img src="images/splash01.png" class="active">
         <img src="images/splash02.png">
@@ -64,26 +51,19 @@
     </div>
 
     <div class="productBG">
-        <div class="productFlexDisplay">
-
-            <a class="productBox" href="./products/markus.php">
-                <img src="images/products/kallaxPegboards.png">
-                    <div class="productDescript">
-                        <h3>MARKUS</h3>
-                        <p>Insert with pegboard, white, 30x30cm</p>
-                        <h2>€14,⁹⁹</h2>
-                </div>
-            </a>
-
-            <a class="productBox" href="./products/markus.php">
-                <img src="images/products/kallaxPegboards.png">
-                    <div class="productDescript">
-                        <h3>MARKUS</h3>
-                        <p>Insert with pegboard, white, 30x30cm</p>
-                        <h2>€14,⁹⁹</h2>
-                </div>
-            </a>
-
+        <?php foreach ($products as $product) { ?>
+                <div class="productFlexDisplay" href="./products/markus.php?id=<?php echo $product['id']; ?>">
+                        <a class="productBox" href="./products/markus.php?id=<?php echo $product['id']; ?>">
+                            <img src="images/products/<?php echo $product['image']; ?>">
+                            <div class="productDescript">
+                                <h3><?php echo $product['name']; ?></h3>
+                                <p><?php echo $product['description']; ?></p>
+                                <h2>€<?php echo $product['price']; ?><sup><?php echo $product['subprice']; ?></sup></h2>
+                            </div>
+                        </a>
+                    </div>
+                <?php } ?>
+            </div>
         </div>
     </div>
 
