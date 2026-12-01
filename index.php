@@ -9,16 +9,16 @@ $products = $pdo->query("SELECT * FROM products")->fetchAll();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DYLAN</title>
-    <link rel="stylesheet" type="text/css" href="../style.css?v=1" />
+    <link rel="stylesheet" type="text/css" href="../style.css?<?php echo time(); ?>"/>
 </head>
 <body>
-    <?php include "./php/header.php"; ?>
+    <?php include "./includes/header.php"; ?>
 
     <div class="splashcont">
-        <img src="images/splash01.png" class="active" alt="">
-        <img src="images/splash02.png" alt="">
-        <img src="images/splash03.png" alt="">
-        <img src="images/splash04.png" alt="">
+        <img src="images/splash/splash01.png" class="active" alt="">
+        <img src="images/splash/splash02.png" alt="">
+        <img src="images/splash/splash03.png" alt="">
+        <img src="images/splash/splash04.png" alt="">
     </div>
 
     <div>
@@ -34,7 +34,7 @@ $products = $pdo->query("SELECT * FROM products")->fetchAll();
         let currentIndex = 0;
 
         setInterval(() => {
-            images[currentIndex].classList.remove('active');
+            images[currentIndex].classLi st.remove('active');
             currentIndex = (currentIndex + 1) % images.length;
             images[currentIndex].classList.add('active');
         }, 8000);
@@ -47,9 +47,9 @@ $products = $pdo->query("SELECT * FROM products")->fetchAll();
     <div class="productBG">
         <?php foreach ($products as $product) { ?>
             <div class="productFlexDisplay">
-                <a class="productBox" href="./.php?id=<?= urlencode($product['id']) ?>">
+                <a class="productBox" href="./markus.php?id=<?= urlencode($product['id']) ?>">
                     <img src="images/products/<?= htmlspecialchars($product['image']) ?>" alt="<?= htmlspecialchars($product['name']) ?>">
-                    
+
                     <div class="productDescript">
                         <h3><?= htmlspecialchars($product['name']) ?></h3>
                         <p><?= htmlspecialchars($product['description']) ?></p>

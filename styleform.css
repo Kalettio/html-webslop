@@ -1,0 +1,14 @@
+@font-face {
+    font-family: 'Noto IKEA';
+    src: url('fonts/Noto IKEA Latin Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Noto IKEA';
+    src: url('fonts/Noto IKEA Latin Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+}
+

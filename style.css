@@ -75,7 +75,7 @@ header img {
     min-height: 20px;
     max-height: 40px;
 
-    padding-left: 25px;
+    padding-left: 50px;
     box-sizing: border-box;
 
     border: none;
@@ -249,7 +249,7 @@ header button:hover {
 }
 
 .productBox:hover {
-    transform: scale(1.05);
+    transform: scale(1.1);
 }
 
 .productBox img {
@@ -320,20 +320,20 @@ Details
 .productDetailBox {
     background-color: #d4d4d4;
 
-    width: 900px;
-    height: 900px;
+    width: 600px;
+    height: 600px;
 
     padding: 0px;
     align-self: normal;
-    transform: translateX(5%) translateY(5%);
+    transform: translateX(30%) translateY(5%);
 
     display: flex;
     justify-content: center;   
 }
 
 .productDetailBox img {
-    width: 50%;
-    height: auto;
+    width: 90%;
+    height: 90%;
 }
 
 .productDetailTextDisplay {
@@ -341,10 +341,22 @@ Details
     width: 400px;
     height: 400px;
 
-    transform: translateX(250%) translateY(-222%);
+    transform: translateX(230%) translateY(-140%);
 }
 
 .productDetailTextDisplay h2 {
     font-weight: bold;
     font-size: 40px;
+}
+
+.productDetailTextDisplay p {
+    font-size: 20px;
+}
+
+.productImgSwitch {
+    background-color: #cc0008;
+    width: 100px;
+    height: 200px;
+
+    transform: translateX(40%) translateY(-970%);
 }

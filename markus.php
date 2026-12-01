@@ -6,33 +6,51 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DYLAN</title>
-    <link rel="stylesheet" type="text/css" href="../style.css?v=1" />
+    <link rel="stylesheet" type="text/css" href="../style.css?<?php echo time(); ?>"/>
 
     <?php
-        include "../includes/db.php";
+        include "./includes/db.php";
         // Het id uit de link: detail.php?id=2 geeft 2
         $id = $_GET['id'] ?? 0;
 
         $stmt = $pdo->prepare("SELECT * FROM products WHERE id = ?");
         $stmt->execute([$id]);
-        $product = $stmt->fetch();
+        $product = $stmt->fetch();?>
 
-        echo "Je hebt product " . $id . " gekozen.";?>
-
-    <?php include "../php/header.php"; ?>
+    <?php include "./includes/header.php"; ?>
 
 </head>
 
 <body>
     <div class="productDetailBG">
         <div class="productDetailBox">
-            <img src="../images/products/<?php echo$product['image']; ?>" alt="<?php echo$product['name']; ?>">
+            <img src="./images/products/<?php echo$product['image']; ?>" alt="<?php echo$product['name']; ?>">
         </div>
 
+        
+
+        
+
         <div class="productDetailTextDisplay">
-            <h2><?php echo$product['name']; ?></h2>
+            <h3><?php echo$product['name']; ?></h3>
+            <p><?php echo$product['description']; ?></p>
         </div>
     </div>
+
+    <div class="productImgSwitch">hey</div>
+
+    <img id="groot" src="../images/products/<?php echo$product['image']; ?>">
 </body>
 
 </html>
+
+<script>
+    const detailBox = document.getElementById("productDetailBox");
+    const clickable = document.querySelectorAll(".tinyThumbnail");
+
+    for (const thumbnail of clickable) {
+        thumbnail.addEventListener("click", function () {
+            detailBox.src = thumbnail.src;
+        });
+    }
+</script>
