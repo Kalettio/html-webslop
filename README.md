@@ -1,0 +1,1 @@
+![External Image]([https://example.com](https://preview.redd.it/leorio-is-the-only-one-of-the-main-four-v0-h77tvmh19nce1.png?width=1920&format=png&auto=webp&s=8b13c6f7d40f3fc037ff8f2c3240c2842ef74d4e))
